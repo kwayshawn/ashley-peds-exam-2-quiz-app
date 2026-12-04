@@ -211,13 +211,6 @@ body.locked .topbar, body.locked main, body.locked .tabbar{display:none}
 .activity-item time{display:block;font-size:.75rem;color:var(--ink-soft);font-weight:700;margin-top:2px}
 .practice-tag{display:inline-block;background:var(--coral-soft);color:var(--coral);font-weight:900;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 10px;margin-bottom:8px}
 
-.pin-panel{background:var(--card);border:2px solid var(--teal);border-radius:var(--radius);padding:18px;margin:0 0 12px;box-shadow:var(--shadow)}
-.pin-panel h3{margin:0 0 4px;font-size:1.05rem;font-weight:900}
-.pin-panel p{margin:0 0 12px;font-size:.88rem;color:var(--ink-soft);font-weight:700}
-.pin-input{width:100%;font-family:inherit;font-size:1.5rem;font-weight:900;letter-spacing:.5em;text-align:center;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin-bottom:12px}
-.pin-error{background:var(--red-soft);border:1.5px solid var(--red);color:var(--red);border-radius:10px;padding:10px 12px;font-weight:800;font-size:.9rem;margin-bottom:12px}
-.pin-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.forgot-hint{font-size:.85rem;color:var(--ink-soft);font-weight:700;margin-top:14px}
 </style>
 </head>
 <body>
@@ -226,7 +219,7 @@ body.locked .topbar, body.locked main, body.locked .tabbar{display:none}
   <div class="signin-in">
     <h1>Who&rsquo;s clocking in?</h1>
     <p class="sub" id="signinSub">Tap your name and you&rsquo;re in — let&rsquo;s get into it.</p>
-    <div class="sync-note" id="trackerBanner" hidden>PIN lock and shared memory turn on once the tracker is connected — ask Kway to connect it.</div>
+    <div class="sync-note" id="trackerBanner">Progress now syncs across devices — every answer is saved to the tracker, so your progress follows you to any device with the link.</div>
     <button type="button" class="profile-card" data-profile="ashley">
       <span class="avatar ashley">A</span>
       <span><h3>Ashley</h3></span>
@@ -239,19 +232,7 @@ body.locked .topbar, body.locked main, body.locked .tabbar{display:none}
       <span class="avatar guest">?</span>
       <span><h3>Other / Guest</h3></span>
     </button>
-    <div class="pin-panel" id="pinPanel" hidden>
-      <h3 id="pinTitle">Drop your PIN</h3>
-      <p>Four digits and you&rsquo;re in. Your code gets checked by the tracker server — it is never stored in this page. This just keeps everybody&rsquo;s progress in their own lane.</p>
-      <div class="pin-error" id="pinError" hidden>Wrong code — run it back and try again.</div>
-      <p id="pinStatus" hidden style="font-weight:800;color:var(--ink-soft);margin:0 0 12px">Checking with the tracker — hold on a sec&hellip;</p>
-      <input class="pin-input" id="pinInput" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••" aria-label="PIN" />
-      <div class="pin-row">
-        <button type="button" class="btn" id="pinBackBtn">Back</button>
-        <button type="button" class="btn primary" id="pinGoBtn">Clock me in</button>
-      </div>
-    </div>
-    <p class="forgot-hint">Forgot your PIN? Kway can reset it — just ask him.</p>
-    <p class="fineprint">Real talk: this is a family study app, not bank-level security. PINs are checked by the tracker server only — no PIN lives in this page, ever, so there&rsquo;s nothing to find in the page source. The PIN is a friendly gate that keeps everybody&rsquo;s progress in their own lane. Progress saves per profile: on this device only until the tracker is connected, then on any device with the link — and closing the browser won&rsquo;t lose it either way.</p>
+    <p class="fineprint">Real talk: this is a family study app — no codes, no lock, just tap your name and you&rsquo;re in. Progress saves per profile and syncs across devices, so you can start on one phone and pick up right where you left off on another — and closing the browser won&rsquo;t lose it either way.</p>
   </div>
 </div>
 
@@ -278,7 +259,7 @@ body.locked .topbar, body.locked main, body.locked .tabbar{display:none}
     <div class="hero">
       <h1 id="heroTitle">Hey Ashley — let&rsquo;s get you <span class="accent">Exam&nbsp;2 ready</span>.</h1>
       <p id="heroSub">NR328 Pediatrics &middot; 100 questions, 5 short rounds of 20. Miss one? No stress — it spills the tea on why, tells you exactly where to look, drops a memory hook that actually sticks, and keeps it in your retry pile until you clock it for good.</p>
-    <div class="sync-note" id="syncNote">PIN lock and shared memory turn on once the tracker is connected — ask Kway to connect it. Until then, progress saves on this device only.</div>
+    <div class="sync-note" id="syncNote">Progress now syncs across devices — every answer is saved to the tracker, so your progress follows you to any device with the link.</div>
     <div id="kwayPracticeNote" hidden><span class="practice-tag">Kway&rsquo;s practice — doesn&rsquo;t touch Ashley&rsquo;s scores</span></div>
     <button type="button" class="btn primary" id="adminBtn" hidden style="width:100%;margin-top:12px">Peek Ashley&rsquo;s progress — Admin</button>
     </div>
@@ -301,7 +282,7 @@ body.locked .topbar, body.locked main, body.locked .tabbar{display:none}
     <div class="about">
       <h3>The tea on this app</h3>
       <p>Built from Ashley&rsquo;s NR328 Pediatrics Exam 2 materials emailed December 3, 2026 (Chamberlain). The Week 5 and Week 6 rounds come straight from her emailed study guides, class notes, slides, and EDAPT work. Her Week 4 and Week 7 files were Drive links that couldn&rsquo;t be downloaded, so those two rounds use standard Wong textbook content for the exact topics named in her files. Every question shows its source under &ldquo;Where to look.&rdquo; If anything here ever differs from her instructor&rsquo;s lecture notes or Wong&rsquo;s textbook, the instructor and Wong win — always.</p>
-      <p>Progress, XP, and your retry pile save separately for Ashley, Kway, and Guest — close the app, come back later, pick up right where you left off. PINs are verified by the tracker server and are never stored in this page — there is no code hiding in the source for anybody to find. Real talk: this is a family study app, not bank-level security — the PIN is a friendly gate to keep Ashley&rsquo;s, Kway&rsquo;s, and Guest progress in their own lanes, not a vault, and we&rsquo;re not gonna pretend otherwise. Saved on this device only until the tracker is connected; once it&rsquo;s on, progress follows you to any device with the link and Kway&rsquo;s admin view sees the same tea.</p>
+      <p>Progress, XP, and your retry pile save separately for Ashley, Kway, and Guest — close the app, come back later, pick up right where you left off. Every answer is logged to the tracker, so progress syncs across devices: start on one phone, finish on another, and Kway&rsquo;s admin view sees the same tea.</p>
       <button type="button" class="reset-btn" id="resetBtn">Reset all progress</button>
     </div>
     <p class="foot-note">Short sessions beat long crams, no cap. 20 questions, then a lil break. That&rsquo;s the method — locked in, not burnt out.</p>
@@ -381,7 +362,7 @@ body.locked .topbar, body.locked main, body.locked .tabbar{display:none}
       <h2>Ashley&rsquo;s progress — the full tea</h2>
       <p>Admin view for Kway. Everything below is Ashley&rsquo;s — your practice never touches these numbers.</p>
     </div>
-    <div class="sync-note" id="adminSyncNote">Showing Ashley&rsquo;s progress saved on this device. Shared memory turns on once the tracker is connected.</div>
+    <div class="sync-note" id="adminSyncNote">Progress now syncs across devices — showing Ashley&rsquo;s progress from the tracker, so it matches what she sees on any device.</div>
     <div class="admin-stat" id="adminStats"></div>
     <h2 class="section">Ashley by round</h2>
     <div id="adminRounds"></div>
@@ -424,18 +405,16 @@ var DATA = {"groups": {"1": {"title": "GI & Renal", "sub": "Week 4 — GI, acute
 var QBYID = {};
 DATA.questions.forEach(function(q){ QBYID[q.id] = q; });
 
-/* ---------------- profiles, PINs & sync ---------------- */
-/* Shared memory: set window.API_URL to the deployed Apps Script /exec URL and
-   that is the ONLY change needed — attempts POST there and progress loads
-   from there on sign-in. Leave it empty and everything saves locally. */
-window.API_URL = window.API_URL || "";
-/* PIN check happens ONLY on the tracker server (the Apps Script web app at
-   window.API_URL). This page never holds, checks, or stores a correct PIN —
-   it sends what was typed to the server and listens for ok / not-ok. */
+/* ---------------- profiles & sync ---------------- */
+/* Shared memory: the tracker is the deployed Apps Script web app at
+   window.API_URL — attempts POST there and progress loads from there on
+   sign-in, so progress syncs across devices. No PINs: every profile signs
+   in just by tapping its name. */
+window.API_URL = "https://script.google.com/macros/s/AKfycbz-0XfQrDMnA1Iz2ElcD6eqTptRTd6zO9zRsL4vGF68mniblPx22LLKKNhkEgtY7s2-wg/exec";
 var PROFILES = {
-  ashley: { name: "Ashley", role: "main", needsPin: true },
-  kway:   { name: "Kway",   role: "admin", needsPin: true },
-  guest:  { name: "Guest",  role: "guest", needsPin: false }
+  ashley: { name: "Ashley", role: "main" },
+  kway:   { name: "Kway",   role: "admin" },
+  guest:  { name: "Guest",  role: "guest" }
 };
 function trackerOn(){ return !!window.API_URL; }
 var SESSION_KEY = "ashley-peds-exam2-session";
@@ -839,7 +818,7 @@ function renderAdmin(){
   var seen = DATA.questions.filter(function(q){ var s = st.perQ[q.id]; return s && s.seen > 0; }).length;
   el("adminSyncNote").textContent = window.API_URL
     ? "Shared memory is ON — showing Ashley\u2019s progress from the tracker, so it matches what she sees on any device."
-    : "PIN lock and shared memory turn on once the tracker is connected — ask Kway to connect it. Until then, this is Ashley\u2019s progress saved on this device only.";
+    : "Progress now syncs across devices — this is Ashley\u2019s progress from the tracker.";
   el("adminStats").innerHTML =
     '<div class="stat"><b>' + mc + ' / 100</b><span>Questions clocked</span></div>' +
     '<div class="stat"><b>' + st.xp + ' XP</b><span>Level ' + (Math.floor(st.xp / 200) + 1) + '</span></div>' +
@@ -889,8 +868,7 @@ function reviewItemHTMLFor(q, st, inPile){
 el("adminBtn").addEventListener("click", function(){ show("admin"); });
 el("adminHomeBtn").addEventListener("click", function(){ show("home"); });
 
-/* ---------------- sign-in, PINs & roles ---------------- */
-var pendingProfile = null;
+/* ---------------- sign-in & roles ---------------- */
 function applyRoleUI(){
   var p = PROFILES[currentUser];
   document.body.classList.remove("locked");
@@ -909,7 +887,7 @@ function applyRoleUI(){
   el("tabbarIn").style.gridTemplateColumns = "repeat(" + visible + ",1fr)";
   var syncMsg = window.API_URL
     ? "Shared memory is ON — your progress follows you to any device with the link."
-    : "PIN lock and shared memory turn on once the tracker is connected — ask Kway to connect it. Until then, progress saves on this device only.";
+    : "Progress now syncs across devices — your answers are saved to the tracker and follow you to any device with the link.";
   el("syncNote").textContent = syncMsg;
   if(currentUser === "ashley"){
     el("heroTitle").innerHTML = 'Hey Ashley — let&rsquo;s get you <span class="accent">Exam&nbsp;2 ready</span>.';
@@ -938,25 +916,17 @@ function signIn(pid){
   }
 }
 function refreshTrackerCopy(){
-  var on = trackerOn();
   var b = el("trackerBanner");
-  if(b) b.hidden = on;
+  if(b) b.hidden = false;
   var s = el("signinSub");
-  if(s) s.innerHTML = on
-    ? "Tap your name, drop your PIN, and let&rsquo;s get into it. Ashley and Kway clock in with a code — the tracker server checks it, this page never sees the real one. Guests slide straight in, no code."
-    : "Tap your name and you&rsquo;re in — no code needed yet, quiet on the creek. Guests slide straight in too.";
+  if(s) s.innerHTML = "Tap your name and you&rsquo;re in — no codes, no lock. Progress syncs across devices, so it follows you to any device with the link.";
 }
 function signOut(){
   currentUser = null;
-  pendingProfile = null;
   try{ localStorage.removeItem(SESSION_KEY); }catch(e){}
   session = null;
   document.body.classList.add("locked");
   el("signinScreen").hidden = false;
-  el("pinPanel").hidden = true;
-  el("pinError").hidden = true;
-  el("pinStatus").hidden = true;
-  el("pinInput").value = "";
   el("userChip").hidden = true;
   el("switchBtn").hidden = true;
   refreshTrackerCopy();
@@ -964,67 +934,9 @@ function signOut(){
 }
 document.querySelectorAll(".profile-card").forEach(function(card){
   card.addEventListener("click", function(){
-    var pid = card.getAttribute("data-profile");
-    /* No tracker yet = no PIN lock: tap your name and you're in. */
-    if(!PROFILES[pid].needsPin || !trackerOn()){ signIn(pid); return; }
-    pendingProfile = pid;
-    el("pinTitle").textContent = "Drop your PIN, " + PROFILES[pid].name;
-    el("pinError").hidden = true;
-    el("pinStatus").hidden = true;
-    el("pinInput").value = "";
-    el("pinPanel").hidden = false;
-    el("pinInput").focus();
+    /* Tap your name and you're in. */
+    signIn(card.getAttribute("data-profile"));
   });
-});
-function showPinError(msg){
-  var e = el("pinError");
-  e.textContent = msg;
-  e.hidden = false;
-  el("pinStatus").hidden = true;
-  el("pinInput").value = "";
-  el("pinInput").focus();
-}
-function setPinBusy(busy){
-  el("pinStatus").hidden = !busy;
-  el("pinError").hidden = true;
-  el("pinGoBtn").disabled = busy;
-  el("pinGoBtn").textContent = busy ? "Checking…" : "Clock me in";
-}
-function tryPin(){
-  if(!pendingProfile) return;
-  var entered = el("pinInput").value.replace(/\s+/g, "");
-  if(!entered){ showPinError("Drop your code first, bestie — four digits, then we move."); return; }
-  if(!trackerOn()){ var p0 = pendingProfile; pendingProfile = null; el("pinPanel").hidden = true; signIn(p0); return; }
-  var pid = pendingProfile;
-  setPinBusy(true);
-  /* The ONLY PIN check in this app: ask the server. The page learns ok / not-ok and nothing else. */
-  fetch(window.API_URL, {
-    method: "POST",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify({ action: "verify", profile: pid, pin: entered })
-  }).then(function(r){ return r.json(); }).then(function(d){
-    setPinBusy(false);
-    var ok = !!(d && (d.ok === true || d.success === true || d.verified === true || d.result === "ok"));
-    if(ok){
-      pendingProfile = null;
-      el("pinPanel").hidden = true;
-      el("pinInput").value = "";
-      signIn(pid);
-    } else {
-      showPinError("Wrong code — that\u2019s not the tea. Run it back and try again.");
-    }
-  }).catch(function(){
-    setPinBusy(false);
-    showPinError("Couldn\u2019t reach the tracker — check your connection and run it back.");
-  });
-}
-el("pinGoBtn").addEventListener("click", tryPin);
-el("pinInput").addEventListener("keydown", function(e){ if(e.key === "Enter") tryPin(); });
-el("pinBackBtn").addEventListener("click", function(){
-  pendingProfile = null;
-  el("pinPanel").hidden = true;
-  el("pinError").hidden = true;
-  el("pinStatus").hidden = true;
 });
 el("switchBtn").addEventListener("click", signOut);
 
