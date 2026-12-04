@@ -15,3 +15,9 @@ Built from Ashley's NR328 Exam 2 materials emailed Dec 3, 2026. Her instructor's
 
 ## Memory / progress
 Progress (XP, streaks, retry pile, per-group progress) is saved in the browser on the device Ashley studies on, so it is remembered every time she loads the site on that device. It does not yet sync across devices — shared progress across phones/laptops needs a small backend, which is a next step if wanted.
+
+## Tracker (PIN lock + shared memory across devices)
+`Code.gs` in this repo is the tracker backend: a Google Apps Script that lives in Kway's Google account, attached to a private Google Sheet. It checks Ashley's and Kway's PINs (stored only in the script's Script Properties, never in the quiz page) and logs every answer so progress loads on any device. Setup takes about 5 minutes and needs the Google account owner, because only he can authorize the script — the steps are in the comment at the top of `Code.gs`. Once deployed, set `window.API_URL` to the script's `/exec` URL in the quiz page and the PIN-lock banner disappears: PIN lock and cross-device memory switch on together. Until then the app works as before — tap-to-sign-in, progress saved on that device only.
+
+## Theme
+Pink theme (blush background, deep pink #D6336C primary), with green for correct and red for wrong answers so those stay unmistakable.
